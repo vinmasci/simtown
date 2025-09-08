@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road System - Modular Architecture</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="canvas-container">
+        <canvas id="canvas"></canvas>
+    </div>
+    
+    <div id="sidebar">
+        <h1>🛣️ Road System</h1>
+        
+        <div id="status">Select a mode to begin</div>
+        
+        <div class="mode-buttons">
+            <button id="roadBtn" class="mode-btn" onclick="setMode('ROAD')">
+                📐 Straight Road
+            </button>
+            <button id="curveBtn" class="mode-btn" onclick="setMode('CURVE')">
+                🌊 Curved Road
+            </button>
+            <button id="editBtn" class="mode-btn" onclick="setMode('EDIT')">
+                ✏️ Edit Mode
+            </button>
+            <button id="plotBtn" class="mode-btn" onclick="setMode('PLOT')">
+                🏘️ Draw Plot
+            </button>
+        </div>
+        
+        <div class="info">
+            <strong>How to Use:</strong>
+            <ul>
+                <li><b>Straight Road:</b> Click 2 points</li>
+                <li><b>Curved Road:</b> 3 clicks (start → forward → sideways)</li>
+                <li><b>Edit Mode:</b> Drag nodes, right-click to add</li>
+                <li><b>Plot Mode:</b> Click 3 points, drag for 4th</li>
+            </ul>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="clear-btn" onclick="clearAll()">🗑️ Clear All</button>
+        </div>
+        
+        <div class="stats">
+            <h3>Statistics</h3>
+            <div class="stat-item">
+                <span class="stat-label">Roads:</span>
+                <span class="stat-value" id="roadCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Total Length:</span>
+                <span class="stat-value"><span id="totalLength">0</span>m</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Plots:</span>
+                <span class="stat-value" id="plotCount">0</span>
+            </div>
+        </div>
+        
+        <div class="shortcuts">
+            <h3>Keyboard Shortcuts</h3>
+            <div class="shortcut">
+                <span class="shortcut-key">Shift</span>
+                <span class="shortcut-desc">Constrain angle</span>
+            </div>
+            <div class="shortcut">
+                <span class="shortcut-key">Esc</span>
+                <span class="shortcut-desc">Cancel current</span>
+            </div>
+            <div class="shortcut">
+                <span class="shortcut-key">Right Click</span>
+                <span class="shortcut-desc">Add node (Edit)</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load the modular JavaScript -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
